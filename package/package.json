@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json.schemastore.org/package",
+  "name": "icon-sprite",
+  "version": "0.1.2",
+  "description": "Lightweight build tool that bundles SVG icons into sprite sheets.",
+  "keywords": [
+    "icon-sprite",
+    "icon-sprite-generator",
+    "icon-system",
+    "icons",
+    "sprite",
+    "sprite-generator",
+    "svg",
+    "svg-bundler",
+    "svg-icons",
+    "svg-sprite",
+    "svg-sprite-generator",
+    "svg-symbols",
+    "symbols"
+  ],
+  "homepage": "https://github.com/woodbrettm/icon-sprite",
+  "bugs": "https://github.com/woodbrettm/icon-sprite/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Brett Wood",
+    "url": "https://github.com/woodbrettm"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/woodbrettm/icon-sprite.git",
+    "directory": "package"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/main.d.ts",
+      "default": "./dist/main.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "prettier": "3.10.1"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "0.18.5",
+    "@types/node": "26.6.11",
+    "@workspace/tsconfig": "workspace:*",
+    "publint": "0.3.25",
+    "tsdown": "0.23.8",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  }
+}

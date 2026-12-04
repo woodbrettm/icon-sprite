@@ -1,0 +1,10 @@
+{
+  "extends": "@workspace/tsconfig/base.json",
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "target": "esnext",
+    "module": "esnext",
+    "rootDir": "."
+  },
+  "include": ["src"]
+}

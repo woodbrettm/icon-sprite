@@ -1,0 +1,63 @@
+# ==============================================================================
+# Main Release Pipeline
+# ==============================================================================
+#
+#   Main release pipeline for when commits are pushed to main.
+#   Follows changesets flow which either:
+#
+#   a) Opens a pull request to bump package versions, or
+#   b) Publishes package to npm.
+#
+#   Permissions:
+#     contents:      write - tags, commits, and github releases
+#     pull-requests: write - open pull request
+#     id-token:      write - npm trusted publishing
+#
+# ==============================================================================
+
+name: 'Main Release'
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: '${{ github.workflow }}-${{ github.ref }}'
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  tests:
+    name: 'Linting & Tests'
+    permissions:
+      contents: read # checking out repo
+    uses: ./.github/workflows/task_tests.yml
+
+  select-mode:
+    name: 'Changesets Mode'
+    needs: ['tests']
+    permissions:
+      contents: 'read' # checking out repo
+    uses: ./.github/workflows/task_select-mode.yml
+
+  version:
+    name: 'Version Packages'
+    needs: [select-mode]
+    if: "${{ needs.select-mode.outputs.mode == 'version' }}"
+    permissions:
+      contents: write # commits
+      pull-requests: write # open pull request
+    uses: ./.github/workflows/task_version.yml
+
+  publish:
+    name: 'Publish Packages'
+    needs: [select-mode]
+    if: "${{ needs.select-mode.outputs.mode == 'publish' }}"
+    permissions:
+      contents: write # releases and tags
+      id-token: write # npm trusted publishing
+    uses: ./.github/workflows/task_publish.yml
+    with:
+      publish-plan-artifact-id: '${{ needs.select-mode.outputs.publish-plan-artifact-id }}'

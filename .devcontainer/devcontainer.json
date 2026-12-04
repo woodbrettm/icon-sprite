@@ -1,14 +1,14 @@
 {
-  "name": "icon-sprite",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
-  "runArgs": ["--name", "woodbrettm.icon-sprite.dev"],
-  "postCreateCommand": ["pnpm", "install"],
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+  "name": "Icon Sprite",
+  "dockerComposeFile": "./compose.yml",
+  "service": "node",
+  "workspaceFolder": "/home/node/icon-sprite",
+  "postCreateCommand": "pnpm install --frozen-lockfile",
   "remoteUser": "node",
   "customizations": {
     "vscode": {
-      "extensions": ["esbenp.prettier-vscode"]
+      "extensions": ["oxc.oxc-vscode", "TypeScriptTeam.native-preview"]
     }
   }
 }

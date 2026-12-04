@@ -1,51 +1,35 @@
 {
-  "name": "icon-sprite",
-  "version": "0.1.2",
-  "type": "module",
-  "description": "Combines svg icons into a single sprite file.",
-  "author": "Brett Wood",
-  "keywords": [
-    "combine",
-    "merge",
-    "svg",
-    "sprite",
-    "icons"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/woodbrettm/icon-sprite"
-  },
+  "$schema": "https://json.schemastore.org/package",
+  "name": "@workspace/root",
+  "version": "0.0.0",
+  "private": true,
   "license": "MIT",
-  "bugs": "https://github.com/woodbrettm/icon-sprite/issues",
-  "homepage": "https://github.com/woodbrettm/icon-sprite",
+  "type": "module",
   "scripts": {
-    "build": "vite build",
-    "test": "vitest --run",
-    "test:ci": "vitest --run --coverage",
-    "coverage": "vitest run --coverage",
-    "demo-sprite": "esrun ./demo/generate-sprite.ts"
-  },
-  "files": [
-    "dist"
-  ],
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "module": "./dist/index.js",
-  "exports": {
-    ".": {
-      "import": "./dist/index.js"
-    }
-  },
-  "dependencies": {
-    "prettier": "3.0.3"
+    "build:all": "pnpm -r --if-present run build",
+    "changeset:add": "changeset",
+    "changeset:version": "changeset version",
+    "format": "oxfmt",
+    "lint:commit": "commitlint --verbose",
+    "lint:commit:last": "commitlint --verbose --last",
+    "lint:formatting": "oxfmt --check",
+    "lint:js": "oxlint",
+    "lint:types:all": "pnpm run lint:types && pnpm -r --if-present run lint:types",
+    "lint:types": "tsc --noEmit",
+    "lint:unused": "knip",
+    "test:all": "pnpm -r --if-present run test"
   },
   "devDependencies": {
-    "@types/node": "20.8.5",
-    "@vitest/coverage-v8": "0.34.6",
-    "typescript": "5.2.2",
-    "vite": "4.5.0",
-    "vite-plugin-dts": "3.6.1",
-    "vitest": "0.34.6",
-    "@digitak/esrun": "3.2.25"
-  }
+    "@changesets/cli": "3.1.0",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/types": "21.3.0",
+    "@types/node": "26.6.11",
+    "@workspace/tsconfig": "workspace:*",
+    "knip": "6.50.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "pnpm@12.26.0"
 }

@@ -1,13 +1,42 @@
-# Vite-Related
+# Node, PNPM
+node_modules
+.pnpm-store
+build
 dist
 
-# PNPM Files
-.pnpm-store
-node_modules
-
-
-# Vitest Files
+# Tests
 coverage
 
-# macOS-specific files
+# Ignore other package manager lockfiles
+# (keep pnpm-lock.yaml)
+package-lock.json
+yarn.lock
+
+# Editor & OS Files
 .DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+TODO.md
+
+# Caches & Temporary Files
+.cache/
+.tmp/
+.temp/
+*.tgz
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Ignoring md Files Copied From Root to Package
+package/LICENSE
+package/README.md

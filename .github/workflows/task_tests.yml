@@ -1,0 +1,55 @@
+# ==============================================================================
+# Linting & Tests
+# ==============================================================================
+#
+#   Runs all main code checks and tests on the codebase.
+#
+#   Permissions:
+#     contents: read - checking out repo
+#
+# ==============================================================================
+
+name: 'Linting & Tests'
+
+on: workflow_call
+
+permissions: {}
+
+jobs:
+  tests:
+    name: 'Linting & Tests'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # checking out repo
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # publint and @arethetypeswrong are run during
+      # tsdown build for package/
+      - name: 'Prep Node Env'
+        uses: ./.github/composite-actions/prep-env
+        with:
+          cache: true
+
+      - name: 'Lint Formatting'
+        run: pnpm run lint:formatting
+        shell: bash
+
+      - name: 'Lint JavaScript'
+        run: pnpm run lint:js
+        shell: bash
+
+      - name: 'Lint Unused Code'
+        run: pnpm run lint:unused
+        shell: bash
+
+      - name: 'Lint Types'
+        run: pnpm run lint:types:all
+        shell: bash
+
+      - name: 'Run Tests'
+        run: pnpm run test:all
+        shell: bash

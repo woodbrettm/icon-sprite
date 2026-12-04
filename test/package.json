@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/package",
+  "name": "@workspace/test",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "lint:types": "tsc --noEmit",
+    "test": "node --test \"./main.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@workspace/tsconfig": "workspace:*",
+    "icon-sprite": "workspace:*",
+    "typescript": "7.0.2"
+  }
+}
