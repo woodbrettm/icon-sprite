@@ -9,7 +9,7 @@ const config: UserConfig = {
   rules: {
     'type-enum': [
       2,
-      'never',
+      'always',
       [
         'build',
         'chore',
