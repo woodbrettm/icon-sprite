@@ -1,40 +1,39 @@
 # Icon Sprite
 
-[![npm](https://img.shields.io/npm/v/icon-sprite)](https://www.npmjs.com/package/icon-sprite)
-[![Github Actions](https://github.com/woodbrettm/icon-sprite/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/woodbrettm/icon-sprite/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/woodbrettm/icon-sprite/blob/main/LICENSE)
-
-This package contains functions which allow a dev to build an icon sprite from a folder of svg icons
-and export it to a single icon sprite svg file.
+This package contains functions which allow a dev to build an icon sprite from a folder of svg icons and export it to a single icon sprite svg file.
 
 - Best used inside an npm script for now.
-- The majority of the original icons' SVG code is kept intact, so it's up to the dev to format
-  the original icon files. (See below).
-- The svg file name is used to create the symbol id. So a filename of `up-arrow` can be referenced
-  in html using `#up-arrow`. (See below).
+- The majority of the original icons' SVG code is kept intact, so it's up to the dev to format the original icon files. (See below).
+- The svg file name is used to create the symbol id. So a filename of `up-arrow` can be referenced in html using `#up-arrow`. (See below).
 
 ## Installation
 
+> 💡 Note this package requires at least Node 26.
+
 ```bash
-npm install -D icon-sprite
+# npm
+npm install --save-dev icon-sprite
+
+# pnpm
+pnpm add --save-dev icon-sprite
+
+# yarn
+yarn add --dev icon-sprite
 ```
 
 ## Usage
 
-At the moment, the package is intended to be used inside a custom node script file, though
-could also be used in a build process. In addition to the documentation below, the repo
-contains a demo folder for reference.
+At the moment, the package is intended to be used inside a custom script file:
 
 ### Exports
 
-The package exports two functions. One to build the icon sprite as a string, and one to
-export it to a file:
+The package exports two functions. One to build the icon sprite as a string, and one to export it to a file:
 
 ```javascript
 import { buildSprite, exportSpriteToFile } from 'icon-sprite';
 
 const sprite = await buildSprite('absolute-path-to-folder-containing-icons');
-exportSpriteToFile(sprite, 'absolute-path-to-file.svg');
+await exportSpriteToFile(sprite, 'absolute-path-to-file.svg');
 
 // Directory of sprite file and input icons cannot be the same, as
 // buildSprite imports all svgs from the folder.
@@ -42,43 +41,47 @@ exportSpriteToFile(sprite, 'absolute-path-to-file.svg');
 
 ### Script Example
 
-#### `Folder Structure:`
+#### Folder Structure
 
-```
+```text
 src
   assets
     icons
       source
 
 scripts
-  icon-sprite.ts|js
+  icon-sprite.ts
 
 package.json
 ```
 
-#### `icon-sprite.ts|js:`
+#### icon-sprite.ts|js
 
 ```javascript
-import path from 'path';
+import path from 'node:path';
+
 import { buildSprite, exportSpriteToFile } from 'icon-sprite';
 
-const sourceFolderPath = path.resolve(__dirname, '../src/assets/icons/source');
-const spriteFilePath = path.resolve(__dirname, '../src/assets/icons/icon-sprite.svg');
+const sourceFolderPath = path.resolve(
+  import.meta.dirname,
+  '../src/assets/icons/source',
+);
+const spriteFilePath = path.resolve(
+  import.meta.dirname,
+  '../src/assets/icons/icon-sprite.svg',
+);
 
 const spriteString = await buildSprite(sourceFolderPath);
 
-exportSpriteToFile(spriteString, spriteFilePath);
+await exportSpriteToFile(spriteString, spriteFilePath);
 ```
 
-#### `package.json`
-
-I'm using @digitak/esrun instead of ts-node. Standard js file with
-node command is also fine.
+#### package.json
 
 ```json
 {
   "scripts": {
-    "icon-sprite": "esrun ./scripts/icon-sprite.ts"
+    "build:sprite": "node ./scripts/icon-sprite.ts"
   }
 }
 ```
@@ -93,12 +96,11 @@ When combining the svg files,
 
 The source/original icon svgs must be formatted like so:
 
-- It's typically best to remove the height and width attributes so the svg can
-  be sized from CSS.
+- It's typically best to remove the height and width attributes so the svg can be sized from CSS.
 - Make sure the `xmlns` attr is exactly `xmlns="http://www.w3.org/2000/svg`
 - Other elements than `<path>` inside the svg should be fine
 
-### Input:
+### Input
 
 ```xml
 <!-- Original icon file: up-arrow.svg -->
@@ -112,7 +114,7 @@ The source/original icon svgs must be formatted like so:
 </svg>
 ```
 
-### Output:
+### Output
 
 The outputted file is formatted using Prettier.
 

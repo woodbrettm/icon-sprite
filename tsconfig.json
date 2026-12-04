@@ -1,19 +1,7 @@
 {
-  "strict": true,
+  "extends": "@workspace/tsconfig/base.json",
   "compilerOptions": {
-    "noImplicitAny": true,
-    "baseUrl": ".",
-    "strict": true,
-    "types": ["node"],
-    "moduleResolution": "Bundler",
-    "esModuleInterop": true,
-    "target": "ESNext",
-    "module": "ESNext",
-    "allowImportingTsExtensions": true,
-    "resolveJsonModule": true,
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "forceConsistentCasingInFileNames": true,
-    "noEmit": true
-  }
+    "rootDir": "."
+  },
+  "include": ["**/*.config.ts"]
 }

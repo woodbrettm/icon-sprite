@@ -1,0 +1,18 @@
+name: icon-sprite
+services:
+  node:
+    build:
+      context: ../
+      dockerfile: ./.devcontainer/node.Dockerfile
+    image: localhost/icon-sprite-devcontainer-node:latest
+    container_name: icon-sprite-devcontainer
+    userns_mode: keep-id
+    # docker sometimes dumps a huge core debug file (GBs in size)
+    # after building containers. This disables that.
+    ulimits:
+      core:
+        soft: 0
+        hard: 0
+    volumes:
+      - ../:/home/node/icon-sprite
+    tty: true
