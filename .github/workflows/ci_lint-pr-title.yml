@@ -19,7 +19,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: ci_lint-pr-title-${{ github.event.pull_request.number }}
+  group: 'ci_lint-pr-title-${{ github.event.pull_request.number }}'
   cancel-in-progress: true
 
 permissions: {}
@@ -40,8 +40,9 @@ jobs:
         uses: ./.github/composite-actions/prep-env
 
       - name: 'Lint PR Title'
+        shell: bash
         env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_TITLE: '${{ github.event.pull_request.title }}'
         run: |
           set -euo pipefail
           printf '%s\n' "$PR_TITLE" | pnpm run lint:commit

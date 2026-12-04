@@ -22,10 +22,10 @@ on:
     outputs:
       mode:
         description: 'Changesets mode (version, publish, or none)'
-        value: ${{ jobs.select-mode.outputs.mode }}
+        value: '${{ jobs.select-mode.outputs.mode }}'
       publish-plan-artifact-id:
         description: 'ID of the artifact containing the changeset publish plan'
-        value: ${{ jobs.select-mode.outputs.publish-plan-artifact-id }}
+        value: '${{ jobs.select-mode.outputs.publish-plan-artifact-id }}'
 
 permissions: {}
 
@@ -36,9 +36,9 @@ jobs:
     permissions:
       contents: read # checking out repo
     outputs:
-      mode: ${{ steps.select-mode.outputs.mode }}
+      mode: '${{ steps.select-mode.outputs.mode }}'
       publish-plan-artifact-id: >-
-        ${{ steps.select-mode.outputs.publish-plan-artifact-id }}
+        '${{ steps.select-mode.outputs.publish-plan-artifact-id }}'
     steps:
       - name: 'Checkout Repository'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

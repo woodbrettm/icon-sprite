@@ -20,11 +20,10 @@ name: 'Main Release'
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: '${{ github.workflow }}-${{ github.ref }}'
   cancel-in-progress: false
 
 permissions: {}
@@ -40,13 +39,13 @@ jobs:
     name: 'Changesets Mode'
     needs: ['tests']
     permissions:
-      contents: read # checking out repo
+      contents: 'read' # checking out repo
     uses: ./.github/workflows/task_select-mode.yml
 
   version:
     name: 'Version Packages'
     needs: [select-mode]
-    if: needs.select-mode.outputs.mode == 'version'
+    if: "${{ needs.select-mode.outputs.mode == 'version' }}"
     permissions:
       contents: write # commits
       pull-requests: write # open pull request
@@ -55,11 +54,10 @@ jobs:
   publish:
     name: 'Publish Packages'
     needs: [select-mode]
-    if: needs.select-mode.outputs.mode == 'publish'
+    if: "${{ needs.select-mode.outputs.mode == 'publish' }}"
     permissions:
       contents: write # releases and tags
       id-token: write # npm trusted publishing
     uses: ./.github/workflows/task_publish.yml
     with:
-      publish-plan-artifact-id: >-
-        ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
+      publish-plan-artifact-id: '${{ needs.select-mode.outputs.publish-plan-artifact-id }}'

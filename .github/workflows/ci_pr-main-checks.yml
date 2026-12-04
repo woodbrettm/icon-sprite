@@ -18,7 +18,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: ci_pr-main-checks-${{ github.event.pull_request.number }}
+  group: 'ci_pr-main-checks-${{ github.event.pull_request.number }}'
   cancel-in-progress: true
 
 permissions: {}
@@ -26,7 +26,7 @@ permissions: {}
 jobs:
   tests:
     name: 'Linting & Tests'
-    if: !github.event.pull_request.draft
+    if: '${{ !github.event.pull_request.draft }}'
     permissions:
       contents: read # checking out repo
     uses: './.github/workflows/task_tests.yml'

@@ -41,8 +41,7 @@ jobs:
     permissions:
       contents: read # checking out repo
     outputs:
-      pack-dir-artifact-id: >-
-        ${{ steps.pack-step.outputs.pack-dir-artifact-id }}
+      pack-dir-artifact-id: '${{ steps.pack-step.outputs.pack-dir-artifact-id }}'
     steps:
       - name: 'Checkout Repository'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -56,7 +55,7 @@ jobs:
         id: pack-step
         uses: changesets/action/pack@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          publish-plan-artifact-id: ${{ inputs.publish-plan-artifact-id }}
+          publish-plan-artifact-id: '${{ inputs.publish-plan-artifact-id }}'
 
   publish:
     name: 'Publish to NPM'
@@ -79,7 +78,7 @@ jobs:
         with:
           create-github-releases: true
           push-git-tags: true
-          pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
+          pack-dir-artifact-id: '${{ needs.pack.outputs.pack-dir-artifact-id }}'
           # note that if passing script: as an input here,
           # the changesets action will ignore the pack-dir-artifact-id
           # and run that script directly on the checked-out
