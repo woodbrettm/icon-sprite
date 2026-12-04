@@ -15,7 +15,7 @@ name: 'Lint PR Title'
 
 on:
   pull_request:
-    types: [opened, edited, reopened]
+    types: [opened, edited, synchronize, reopened]
     branches: [main]
 
 concurrency:
