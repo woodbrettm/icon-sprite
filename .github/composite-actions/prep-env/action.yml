@@ -22,8 +22,8 @@ runs:
       uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
       with:
         node-version-file: false
-        runtime: node@${{ inputs.node-version }}
-        cache: ${{ inputs.cache }}
+        runtime: 'node@${{ inputs.node-version }}'
+        cache: '${{ inputs.cache }}'
         install: false
         # no need to specify pnpm version as it
         # uses the package.json packageManager field
