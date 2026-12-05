@@ -61,6 +61,7 @@ jobs:
     name: 'Publish to NPM'
     runs-on: ubuntu-latest
     needs: [pack]
+    environment: npm-registry
     permissions:
       contents: write # tags and github releases
       id-token: write # npm trusted publishing
