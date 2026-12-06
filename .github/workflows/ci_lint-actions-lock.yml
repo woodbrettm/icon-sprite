@@ -2,8 +2,10 @@
 # Lint Actions Lockfile
 # ==============================================================================
 #
-#   Ensures the actions versions are in sync
-#   with the actions.lock file.
+#   Checks the github actions workflows and composite actions
+#   to ensure any actions used in them are properly referenced
+#   in the actions.lock file. Ensures the actions version
+#   tags are mapped correctly to full git SHAs.
 #
 #   Permissions:
 #     contents: read - checking out repo
