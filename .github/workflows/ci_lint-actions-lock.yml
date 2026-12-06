@@ -1,0 +1,60 @@
+# ==============================================================================
+# Lint Actions Lockfile
+# ==============================================================================
+#
+#   Checks the github actions workflows and composite actions
+#   to ensure any actions used in them are properly referenced
+#   in the actions.lock file. Ensures the actions version
+#   tags are mapped correctly to full git SHAs.
+#
+#   Permissions:
+#     contents: read - checking out repo
+#
+#   Manually updating the lockfile:
+#     "gh actions-lock"
+#
+#   To verify:
+#     "gh actions-lock --verify"
+#
+# ==============================================================================
+
+name: 'Lint Actions Lockfile'
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - '**/action.yml'
+      - '**/action.yaml'
+
+concurrency:
+  group: 'ci_lint-actions-lock-${{ github.event.pull_request.number }}'
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  actions-lockfile:
+    name: 'Check Actions Lockfile'
+    runs-on: ubuntu-latest
+    if: '${{ !github.event.pull_request.draft }}'
+    permissions:
+      contents: read # checking out repo
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 'Log gh Version'
+        shell: bash
+        run: gh --version
+
+      # When updating the `uses:` field, also update `with: version:`
+      # and update the version in .devcontainer/postcreate.sh
+      - name: 'Verify Lockfile'
+        uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          version: v0.5.1

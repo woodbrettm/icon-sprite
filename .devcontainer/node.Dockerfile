@@ -2,14 +2,23 @@
 
 FROM docker.io/library/node:26
 
+# For cli oauth callbacks to work, e.g. `gh auth login`
+RUN apt update && \
+    apt install -y curl gcc g++ make xdg-utils wl-clipboard
+
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN npm install --global corepack@latest && corepack enable
 
 USER node
-WORKDIR /home/node/icon-sprite
+
+ENV WORKDIR_PATH=/home/node/icon-sprite
+WORKDIR $WORKDIR_PATH
 
 ENV PNPM_HOME="/home/node/.local/share/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
+
+# Ensures the store stays on the same mount as WORKDIR_PATH
+ENV PNPM_CONFIG_STORE_DIR="$WORKDIR_PATH/.pnpm-store"
 
 # Temporarily mounts the package.json file so Corepack can read
 # the packageManager field when activating
