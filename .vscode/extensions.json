@@ -1,3 +1,7 @@
 {
-  "recommendations": ["oxc.oxc-vscode", "TypeScriptTeam.native-preview"]
+  "recommendations": [
+    "oxc.oxc-vscode",
+    "TypeScriptTeam.native-preview",
+    "GitHub.vscode-github-actions"
+  ]
 }

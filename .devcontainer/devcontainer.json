@@ -4,11 +4,18 @@
   "dockerComposeFile": "./compose.yml",
   "service": "node",
   "workspaceFolder": "/home/node/icon-sprite",
-  "postCreateCommand": "pnpm install --frozen-lockfile",
+  "postCreateCommand": ["bash", "./.devcontainer/postcreate.sh"],
   "remoteUser": "node",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli": {}
+  },
   "customizations": {
     "vscode": {
-      "extensions": ["oxc.oxc-vscode", "TypeScriptTeam.native-preview"]
+      "extensions": [
+        "oxc.oxc-vscode",
+        "TypeScriptTeam.native-preview",
+        "GitHub.vscode-github-actions"
+      ]
     }
   }
 }

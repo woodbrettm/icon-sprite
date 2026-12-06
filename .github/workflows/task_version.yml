@@ -32,15 +32,15 @@ jobs:
       pull-requests: write # open pull request
     steps:
       - name: 'Checkout Repository'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: 'Prep Node Env'
-        uses: ./.github/composite-actions/prep-env
+        uses: $/.github/composite-actions/prep-env
 
       - name: 'Version Packages'
-        uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/version@v2.1.2
         with:
           pr-title: 'chore(release): version packages'
           commit-message: 'chore(release): version packages'
