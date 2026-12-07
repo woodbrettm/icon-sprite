@@ -10,7 +10,7 @@
 #
 # ==============================================================================
 
-name: 'PR to Main - Checks'
+name: 'CI: PR Main Checks'
 
 on:
   pull_request:
@@ -18,7 +18,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: 'ci_pr-main-checks-${{ github.event.pull_request.number }}'
+  group: '${{ github.workflow }}-${{ github.event.pull_request.number }}'
   cancel-in-progress: true
 
 permissions: {}

@@ -1,5 +1,5 @@
 # ==============================================================================
-# Version Packages
+# Task: Version Packages
 # ==============================================================================
 #
 #   Removes the changesets in the .changeset folder,
@@ -17,7 +17,7 @@
 #
 # ==============================================================================
 
-name: 'Version Packages'
+name: 'Task: Version Packages'
 
 on: workflow_call
 

@@ -18,7 +18,7 @@
 #
 # ==============================================================================
 
-name: 'Lint Actions Lockfile'
+name: 'CI: Lint Actions Lockfile'
 
 on:
   pull_request:
@@ -30,7 +30,7 @@ on:
       - '**/action.yaml'
 
 concurrency:
-  group: 'ci_lint-actions-lock-${{ github.event.pull_request.number }}'
+  group: '${{ github.workflow }}-${{ github.event.pull_request.number }}'
   cancel-in-progress: true
 
 permissions: {}
