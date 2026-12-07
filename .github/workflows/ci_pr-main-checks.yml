@@ -10,7 +10,7 @@
 #
 # ==============================================================================
 
-name: 'PR to Main - Checks'
+name: 'CI: PR Main Checks'
 
 on:
   pull_request:

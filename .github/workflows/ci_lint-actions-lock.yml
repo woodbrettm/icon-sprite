@@ -18,7 +18,7 @@
 #
 # ==============================================================================
 
-name: 'Lint Actions Lockfile'
+name: 'CI: Lint Actions Lockfile'
 
 on:
   pull_request:
