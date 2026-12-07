@@ -1,5 +1,5 @@
 # ==============================================================================
-# Select Changesets Mode
+# Task: Select Changesets Mode
 # ==============================================================================
 #
 #   Analyzes the repo and determines whether package
@@ -15,7 +15,7 @@
 #
 # ==============================================================================
 
-name: 'Changesets Mode'
+name: 'Task: Changesets Mode'
 
 on:
   workflow_call:
@@ -24,7 +24,7 @@ on:
         description: 'Changesets mode (version, publish, or none)'
         value: '${{ jobs.select-mode.outputs.mode }}'
       publish-plan-artifact-id:
-        description: 'ID of the artifact containing the changeset publish plan'
+        description: 'Id of the artifact containing the changeset publish plan'
         value: '${{ jobs.select-mode.outputs.publish-plan-artifact-id }}'
 
 permissions: {}
