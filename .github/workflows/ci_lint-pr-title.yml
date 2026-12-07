@@ -19,7 +19,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: 'ci_lint-pr-title-${{ github.event.pull_request.number }}'
+  group: '${{ github.workflow }}-${{ github.event.pull_request.number }}'
   cancel-in-progress: true
 
 permissions: {}
