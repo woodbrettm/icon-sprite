@@ -12,9 +12,10 @@
   "customizations": {
     "vscode": {
       "extensions": [
+        "GitHub.vscode-github-actions",
         "oxc.oxc-vscode",
-        "TypeScriptTeam.native-preview",
-        "GitHub.vscode-github-actions"
+        "redhat.vscode-yaml",
+        "TypeScriptTeam.native-preview"
       ]
     }
   }
