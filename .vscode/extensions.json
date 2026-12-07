@@ -2,6 +2,7 @@
   "recommendations": [
     "oxc.oxc-vscode",
     "TypeScriptTeam.native-preview",
-    "GitHub.vscode-github-actions"
+    "GitHub.vscode-github-actions",
+    "redhat.vscode-yaml"
   ]
 }
