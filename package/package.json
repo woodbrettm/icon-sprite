@@ -54,7 +54,7 @@
     "lint:types": "tsc --noEmit"
   },
   "dependencies": {
-    "prettier": "3.10.1"
+    "prettier": "3.10.2"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
