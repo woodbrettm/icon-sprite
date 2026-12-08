@@ -10,9 +10,9 @@
     "test": "node --test \"./main.ts\""
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
-    "@workspace/tsconfig": "workspace:*",
+    "@types/node": "catalog:deps-dev",
+    "@workspace/configs": "workspace:*",
     "icon-sprite": "workspace:*",
-    "typescript": "7.0.2"
+    "typescript": "catalog:deps-dev"
   }
 }

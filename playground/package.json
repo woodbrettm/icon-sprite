@@ -10,10 +10,10 @@
     "build:sprite": "node \"./main.ts\""
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
-    "@workspace/tsconfig": "workspace:*",
-    "consola": "3.4.2",
+    "@types/node": "catalog:deps-dev",
+    "@workspace/configs": "workspace:*",
+    "consola": "catalog:deps-dev",
     "icon-sprite": "workspace:*",
-    "typescript": "7.0.2"
+    "typescript": "catalog:deps-dev"
   }
 }

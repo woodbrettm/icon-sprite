@@ -24,12 +24,12 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@commitlint/types": "21.3.0",
-    "@types/node": "26.6.11",
-    "@workspace/tsconfig": "workspace:*",
+    "@types/node": "catalog:deps-dev",
+    "@workspace/configs": "workspace:*",
     "knip": "6.51.1",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
-    "typescript": "7.0.2"
+    "typescript": "catalog:deps-dev"
   },
   "packageManager": "pnpm@12.26.0"
 }

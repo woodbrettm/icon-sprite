@@ -1,35 +1,29 @@
-# Defines which folders in the repo are
-# part of the workspace
+blockExoticSubdeps: true
+ignoreScripts: true
+linkWorkspacePackages: false
+minimumReleaseAge: 1440 # 24hrs
+minimumReleaseAgeStrict: true
+publishBranch: main
+savePrefix: ''
+saveWorkspaceProtocol: rolling
+strictPeerDependencies: false
+trustPolicy: no-downgrade
+
+permissions:
+  tsdown:
+    skills: true
+
 packages:
   - package
   - playground
   - test
-  - tsconfig
+  - configs
 
-# Relaxes peer dependencies matching
-strictPeerDependencies: false
-
-# Ensures pnpm publish runs on only the main branch
-publishBranch: main
-
-# Ensures exact versions are used when you run pnpm add
-savePrefix: ''
-
-# Only resolve local deps to local files when the
-# workspace: protocol is used
-linkWorkspacePackages: false
-
-# Uses the workspace: protocol without hardcoding
-# the version number
-saveWorkspaceProtocol: rolling
-
-# Wait 24hrs before installing newly
-# published package versions
-minimumReleaseAge: 1440
-minimumReleaseAgeStrict: true
-
-# Allow packages to expose agent skills and
-# perform post-install scripts when enabled
-permissions:
-  tsdown:
-    skills: true
+catalogs:
+  deps-dev:
+    '@arethetypeswrong/core': 0.18.5
+    '@types/node': 26.6.11
+    consola: 3.4.2
+    publint: 0.3.25
+    tsdown: 0.23.8
+    typescript: 7.0.2
