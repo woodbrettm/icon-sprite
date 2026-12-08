@@ -13,6 +13,7 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    labels: []
     cooldown:
       default-days: 1
       semver-major-days: 7
@@ -22,37 +23,33 @@ updates:
       prefix: chore(deps)
       prefix-development: chore(deps-dev)
     groups:
-      npm-security-updates:
-        applies-to: security-updates
-        patterns: ['*']
-
-      npm-deps-minor-updates:
+      minor:
         applies-to: version-updates
         patterns: ['*']
         dependency-type: production
         update-types: [minor, patch]
-
-      npm-deps-dev-minor-updates:
+      minor-dev:
         applies-to: version-updates
         patterns: ['*']
         dependency-type: development
         update-types: [minor, patch]
 
+  # Dependabot may not update the .github/workflows/actions.lock
+  # file when submitting a PR and linting will fail.
+  # If so, you'll need to manually update it in the PR.
+  # run `gh actions-lock` locally to update it.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    labels: []
     cooldown:
       default-days: 3
     commit-message:
       prefix: ci(deps)
     groups:
-      actions-security-updates:
-        applies-to: security-updates
-        patterns: ['*']
-
-      actions-minor-updates:
+      minor:
         applies-to: version-updates
         patterns: ['*']
         update-types: [minor, patch]
@@ -63,14 +60,11 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    labels: []
     commit-message:
       prefix: chore(workspace)
     groups:
-      devcontainers-security-updates:
-        applies-to: security-updates
-        patterns: ['*']
-
-      devcontainers-minor-updates:
+      minor:
         applies-to: version-updates
         patterns: ['*']
         update-types: [minor, patch]
