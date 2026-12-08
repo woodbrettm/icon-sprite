@@ -39,7 +39,6 @@ updates:
         update-types: [minor, patch]
 
   - package-ecosystem: github-actions
-    versioning-strategy: increase
     directory: /
     schedule:
       interval: weekly
@@ -60,7 +59,6 @@ updates:
 
   # Updates devcontainers features
   - package-ecosystem: devcontainers
-    versioning-strategy: increase
     directory: /
     schedule:
       interval: monthly
