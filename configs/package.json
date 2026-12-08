@@ -1,11 +1,11 @@
 {
   "$schema": "https://json.schemastore.org/package",
-  "name": "@workspace/tsconfig",
+  "name": "@workspace/configs",
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
   "type": "module",
   "exports": {
-    "./*.json": "./*.json"
+    "./tsconfig.base": "./tsconfig.base.json"
   }
 }

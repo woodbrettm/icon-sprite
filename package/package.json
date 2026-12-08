@@ -57,12 +57,12 @@
     "prettier": "3.10.2"
   },
   "devDependencies": {
-    "@arethetypeswrong/core": "0.18.5",
-    "@types/node": "26.6.11",
-    "@workspace/tsconfig": "workspace:*",
-    "publint": "0.3.25",
-    "tsdown": "0.23.8",
-    "typescript": "7.0.2"
+    "@arethetypeswrong/core": "catalog:deps-dev",
+    "@types/node": "catalog:deps-dev",
+    "@workspace/configs": "workspace:*",
+    "publint": "catalog:deps-dev",
+    "tsdown": "catalog:deps-dev",
+    "typescript": "catalog:deps-dev"
   },
   "engines": {
     "node": ">=26.0.0"
