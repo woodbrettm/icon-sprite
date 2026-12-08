@@ -42,6 +42,13 @@ const config: UserConfig = {
         'workspace',
 
         /**
+         * Commits made (typically by dependabot) that only bump the dev or
+         * production package dependencies.
+         */
+        'deps',
+        'deps-dev',
+
+        /**
          * Commits made during the release/publish process. Changesets is
          * configured to use this scope.
          */
