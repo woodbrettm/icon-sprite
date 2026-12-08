@@ -13,7 +13,7 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
-    labels: []
+    labels: [dependabot]
     cooldown:
       default-days: 1
       semver-major-days: 7
@@ -43,7 +43,7 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
-    labels: []
+    labels: [dependabot]
     cooldown:
       default-days: 3
     commit-message:
@@ -60,7 +60,7 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
-    labels: []
+    labels: [dependabot]
     commit-message:
       prefix: chore(workspace)
     groups:
