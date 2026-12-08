@@ -14,10 +14,10 @@ permissions:
     skills: true
 
 packages:
+  - configs
   - package
   - playground
   - test
-  - configs
 
 catalogs:
   deps-dev:
