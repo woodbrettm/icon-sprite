@@ -14,7 +14,7 @@ name: 'CI: PR Main Checks'
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
 
 concurrency:
@@ -26,7 +26,7 @@ permissions: {}
 jobs:
   tests:
     name: 'Linting & Tests'
-    if: '${{ !github.event.pull_request.draft }}'
+    if: ${{ github.event.pull_request.draft == false }}
     permissions:
       contents: read # checking out repo
     uses: './.github/workflows/task_tests.yml'
