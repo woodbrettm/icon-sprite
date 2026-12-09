@@ -28,7 +28,7 @@ on:
       - '**/action.yml'
       - '**/action.yaml'
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     paths:
       - '.github/workflows/**'
@@ -47,6 +47,7 @@ jobs:
   codeql:
     name: 'CodeQL (${{ matrix.language }})'
     runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
     permissions:
       contents: read # checking out repo
       security-events: write # uploading CodeQL SARIF results
