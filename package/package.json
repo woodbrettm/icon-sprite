@@ -59,7 +59,6 @@
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:deps-dev",
     "@types/node": "catalog:deps-dev",
-    "@workspace/configs": "workspace:*",
     "publint": "catalog:deps-dev",
     "tsdown": "catalog:deps-dev",
     "typescript": "catalog:deps-dev"

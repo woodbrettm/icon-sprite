@@ -221,9 +221,6 @@ importers:
       '@types/node':
         specifier: catalog:deps-dev
         version: 26.6.11
-      '@workspace/configs':
-        specifier: workspace:*
-        version: link:configs
       knip:
         specifier: 6.52.0
         version: 6.52.0(@clack/prompts@1.9.0)
@@ -237,8 +234,6 @@ importers:
         specifier: catalog:deps-dev
         version: 7.0.2
 
-  configs: {}
-
   package:
     dependencies:
       prettier:
@@ -251,9 +246,6 @@ importers:
       '@types/node':
         specifier: catalog:deps-dev
         version: 26.6.11
-      '@workspace/configs':
-        specifier: workspace:*
-        version: link:../configs
       publint:
         specifier: catalog:deps-dev
         version: 0.3.25
@@ -269,9 +261,6 @@ importers:
       '@types/node':
         specifier: catalog:deps-dev
         version: 26.6.11
-      '@workspace/configs':
-        specifier: workspace:*
-        version: link:../configs
       consola:
         specifier: catalog:deps-dev
         version: 3.4.2
@@ -287,9 +276,6 @@ importers:
       '@types/node':
         specifier: catalog:deps-dev
         version: 26.6.11
-      '@workspace/configs':
-        specifier: workspace:*
-        version: link:../configs
       icon-sprite:
         specifier: workspace:*
         version: link:../package
