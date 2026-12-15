@@ -62,12 +62,12 @@ jobs:
           persist-credentials: false
 
       - name: 'CodeQL Setup'
-        uses: github/codeql-action/init@v4.39.5
+        uses: github/codeql-action/init@v4.39.6
         with:
           languages: '${{ matrix.language }}'
           config-file: ./.github/codeql/codeql-config.yml
 
       - name: 'CodeQL Scan'
-        uses: github/codeql-action/analyze@v4.39.5
+        uses: github/codeql-action/analyze@v4.39.6
         with:
           category: '/language:${{ matrix.language }}'
