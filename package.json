@@ -20,15 +20,15 @@
     "test:all": "pnpm -r --if-present run test"
   },
   "devDependencies": {
-    "@changesets/cli": "3.2.0",
-    "@commitlint/cli": "21.3.0",
-    "@commitlint/config-conventional": "21.3.0",
-    "@commitlint/types": "21.3.0",
+    "@changesets/cli": "catalog:deps-dev",
+    "@commitlint/cli": "catalog:deps-dev",
+    "@commitlint/config-conventional": "catalog:deps-dev",
+    "@commitlint/types": "catalog:deps-dev",
     "@types/node": "catalog:deps-dev",
-    "knip": "6.55.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
+    "knip": "catalog:deps-dev",
+    "oxfmt": "catalog:deps-dev",
+    "oxlint": "catalog:deps-dev",
     "typescript": "catalog:deps-dev"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.29.0"
 }
