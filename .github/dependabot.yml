@@ -1,12 +1,23 @@
+# ==============================================================================
 # Key Notes:
-# ----------
-# The `schedule:` key does not affect security updates. Those are
-# enabled or disabled in the github UI, and alerts / PRs
-# happen immediately.
+# ==============================================================================
+#
+# 1. The `schedule:` key does not affect security updates. Those are
+#    enabled or disabled in the github UI, and alerts / PRs
+#    happen immediately.
+#
+# 2. Prod dependencies are named explicitly for package-ecosystem: npm
+#    because at the time of writing, dependabot is treating all pnpm catalogs
+#    as dependencies, not dev dependencies, regardless of where
+#    they're defined in package.json files. Make sure to define these both in
+#    minor.patterns, and minor-dev.exclude-patterns in this file.
+#
+# ==============================================================================
 
 version: 2
 
 updates:
+  # Update pnpm packages
   - package-ecosystem: npm
     versioning-strategy: increase
     directory: /
@@ -25,19 +36,19 @@ updates:
     groups:
       minor:
         applies-to: version-updates
-        patterns: ['*']
+        patterns:
+          - prettier
         dependency-type: production
         update-types: [minor, patch]
       minor-dev:
         applies-to: version-updates
         patterns: ['*']
+        exclude-patterns:
+          - prettier
         dependency-type: development
         update-types: [minor, patch]
 
-  # Dependabot may not update the .github/workflows/actions.lock
-  # file when submitting a PR and linting will fail.
-  # If so, you'll need to manually update it in the PR.
-  # run `gh actions-lock` locally to update it.
+  # Update github actions lockfile and versions
   - package-ecosystem: github-actions
     directory: /
     schedule:

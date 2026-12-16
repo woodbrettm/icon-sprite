@@ -19,10 +19,20 @@ packages:
   - test
 
 catalogs:
+  # If updating deps: make sure to update dependabot.yml
+  deps:
+    prettier: 3.10.3
   deps-dev:
     '@arethetypeswrong/core': 0.18.5
+    '@changesets/cli': 3.2.0
+    '@commitlint/cli': 21.3.0
+    '@commitlint/config-conventional': 21.3.0
+    '@commitlint/types': 21.3.0
     '@types/node': 26.6.12
     consola: 3.4.2
+    knip: 6.55.0
+    oxfmt: 0.82.0
+    oxlint: 1.97.0
     publint: 0.3.25
     tsdown: 0.23.10
     typescript: 7.0.2
