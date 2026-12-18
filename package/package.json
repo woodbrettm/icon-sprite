@@ -51,7 +51,7 @@
   },
   "scripts": {
     "build:package": "tsdown",
-    "lint:types": "tsc --build --noEmit -b --noEmit"
+    "lint:types": "tsc --build --noEmit"
   },
   "dependencies": {
     "prettier": "catalog:deps"
