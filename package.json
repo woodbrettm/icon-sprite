@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build:all": "pnpm -r --if-present run build",
+    "build:package:all": "pnpm -r --if-present run build:package",
     "changeset:add": "changeset",
     "changeset:version": "changeset version",
     "format": "oxfmt",
@@ -15,7 +15,7 @@
     "lint:formatting": "oxfmt --check",
     "lint:js": "oxlint",
     "lint:types:all": "pnpm run lint:types && pnpm -r --if-present run lint:types",
-    "lint:types": "tsc --noEmit",
+    "lint:types": "tsc --build --noEmit",
     "lint:unused": "knip",
     "test:all": "pnpm -r --if-present run test"
   },

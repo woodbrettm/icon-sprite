@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "lint:types": "tsc --noEmit",
+    "lint:types": "tsc --build --noEmit",
     "test": "node --test \"./main.ts\""
   },
   "devDependencies": {

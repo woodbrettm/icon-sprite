@@ -6,8 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "lint:types": "tsc --noEmit",
-    "build:sprite": "node \"./main.ts\""
+    "build:sprite": "node \"./main.ts\"",
+    "lint:types": "tsc --build --noEmit"
   },
   "devDependencies": {
     "@types/node": "catalog:deps-dev",

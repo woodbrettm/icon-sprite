@@ -50,8 +50,8 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsdown",
-    "lint:types": "tsc --noEmit"
+    "build:package": "tsdown",
+    "lint:types": "tsc --build --noEmit"
   },
   "dependencies": {
     "prettier": "catalog:deps"

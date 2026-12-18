@@ -35,5 +35,5 @@ runs:
       shell: bash
 
     - name: 'Build Packages'
-      run: pnpm run build:all
+      run: pnpm run build:package:all
       shell: bash
