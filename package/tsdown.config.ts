@@ -15,6 +15,7 @@ const configArg: UserConfig = {
   fixedExtension: false,
   platform: 'node',
   clean: true,
+  tsconfig: 'tsconfig.lib.json',
   failOnWarn: true,
   // attw: @arethetypeswrong/core
   attw: true,

@@ -27,9 +27,11 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "resolveJsonModule": true,
+    "rootDir": "${configDir}",
     "skipLibCheck": true,
     "strict": true,
     "target": "esnext",
+    "tsBuildInfoFile": "${configDir}/node_modules/.cache/tsconfig.tsbuildinfo",
     "types": ["node"],
     "useDefineForClassFields": true,
     "verbatimModuleSyntax": true
