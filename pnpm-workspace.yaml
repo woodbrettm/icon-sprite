@@ -19,7 +19,7 @@ packages:
   - test
 
 catalogs:
-  # If updating deps: make sure to update dependabot.yml
+  # If updating deps: make sure to update dependabot.yaml
   deps:
     prettier: 3.10.3
   deps-dev:

@@ -2,7 +2,7 @@
 # CI: CodeQL
 # ==============================================================================
 #
-#   Runs CodeQL on the repo, using .github/codeql/codeql-config.yml
+#   Runs CodeQL on the repo, using .github/codeql/codeql-config.yaml
 #   Analyzing github actions files only for now.
 #
 #   Permissions:
@@ -25,17 +25,14 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/**'
-      - '**/action.yml'
-      - '**/action.yaml'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     paths:
       - '.github/workflows/**'
-      - '**/action.yml'
-      - '**/action.yaml'
   schedule:
-    - cron: '23 17 1 * *' # 1st of every month at 17:23 UTC
+    # 1st of every month at 17:23 UTC
+    - cron: '23 17 1 * *'
 
 concurrency:
   group: '${{ github.workflow }}-${{ github.ref }}'
@@ -57,17 +54,17 @@ jobs:
         language: [actions]
     steps:
       - name: 'Checkout Repository'
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: 'CodeQL Setup'
-        uses: github/codeql-action/init@v4.39.6
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           languages: '${{ matrix.language }}'
-          config-file: ./.github/codeql/codeql-config.yml
+          config-file: ./.github/codeql/codeql-config.yaml
 
       - name: 'CodeQL Scan'
-        uses: github/codeql-action/analyze@v4.39.6
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           category: '/language:${{ matrix.language }}'

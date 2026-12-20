@@ -15,9 +15,9 @@
 #   Note:
 #     This action assumes package versions have already been bumped
 #     and are ready to pack and publish. Otherwise, run
-#     task_select-mode.yml before this task and check if needed.
+#     task_select-mode.yaml before this task and check if needed.
 #
-#     Additionally, make sure to run task_tests.yml before
+#     Additionally, make sure to run task_tests.yaml before
 #     publishing packages.
 #
 # ==============================================================================
@@ -44,7 +44,7 @@ jobs:
       id-token: write # npm trusted publishing
     steps:
       - name: 'Checkout Repository'
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -52,7 +52,7 @@ jobs:
         uses: $/.github/composite-actions/prep-env
 
       - name: 'Publish Package'
-        uses: changesets/action/publish@v2.1.2
+        uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           create-github-releases: true
           push-git-tags: true
