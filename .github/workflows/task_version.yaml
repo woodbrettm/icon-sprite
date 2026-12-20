@@ -11,7 +11,7 @@
 #     pull-requests: write - open pull request
 #
 #   Note:
-#     Run task_select-mode.yml before running this task
+#     Run task_select-mode.yaml before running this task
 #     to double check if the packages are ready to be
 #     versioned.
 #
@@ -32,7 +32,7 @@ jobs:
       pull-requests: write # open pull request
     steps:
       - name: 'Checkout Repository'
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -40,7 +40,7 @@ jobs:
         uses: $/.github/composite-actions/prep-env
 
       - name: 'Version Packages'
-        uses: changesets/action/version@v2.1.2
+        uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           pr-title: 'chore(release): version packages'
           commit-message: 'chore(release): version packages'

@@ -1,14 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
   "name": "Icon Sprite",
-  "dockerComposeFile": "./compose.yml",
+  "dockerComposeFile": "./compose.yaml",
   "service": "node",
   "workspaceFolder": "/home/node/icon-sprite",
-  "postCreateCommand": ["bash", "./.devcontainer/postcreate.sh"],
+  "postCreateCommand": ["bash", "./.devcontainer/main/postcreate.sh"],
   "remoteUser": "node",
-  "features": {
-    "ghcr.io/devcontainers/features/github-cli:1.1.3": {}
-  },
   "customizations": {
     "vscode": {
       "extensions": [

@@ -40,3 +40,7 @@ yarn-error.log*
 # Ignoring md Files Copied From Root to Package
 package/LICENSE
 package/README.md
+
+# Devcontainer user-specific configs
+.devcontainer/custom/*
+!.devcontainer/custom/.gitkeep
