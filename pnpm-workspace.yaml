@@ -32,7 +32,7 @@ catalogs:
     consola: 3.4.2
     knip: 6.56.2
     oxfmt: 0.83.0
-    oxlint: 1.97.0
+    oxlint: 1.98.0
     publint: 0.3.25
     tsdown: 0.23.10
     typescript: 7.0.2
