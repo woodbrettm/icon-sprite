@@ -34,5 +34,5 @@ catalogs:
     oxfmt: 0.83.0
     oxlint: 1.98.0
     publint: 0.3.25
-    tsdown: 0.23.10
+    tsdown: 0.23.11
     typescript: 7.0.2
