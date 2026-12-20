@@ -42,6 +42,6 @@ jobs:
       - name: 'Version Packages'
         uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          pr-title: 'chore: version packages'
-          commit-message: 'chore: version packages'
+          pr-title: 'chore(release): version packages'
+          commit-message: 'chore(release): version packages'
           script: pnpm run changeset:version

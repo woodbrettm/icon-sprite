@@ -34,11 +34,11 @@ updates:
       semver-minor-days: 3
       semver-patch-days: 1
     commit-message:
-      prefix: chore
+      prefix: chore(deps)
 
       # Unused currently but explicitly
       # stated to account for unforeseen cases
-      prefix-development: chore
+      prefix-development: chore(deps)
     groups:
       minor-prod:
         applies-to: version-updates
