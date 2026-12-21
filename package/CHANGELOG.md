@@ -1,5 +1,11 @@
 # icon-sprite
 
+## 0.2.1
+
+### Patch Changes
+
+- ddd005e: Small readme update
+
 ## 0.2.0
 
 ### Minor Changes
