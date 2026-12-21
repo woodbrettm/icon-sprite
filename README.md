@@ -8,8 +8,6 @@ This package contains functions which allow a dev to build an icon sprite from a
 
 ## Installation
 
-> 💡 Note this package requires at least Node 26.
-
 ```bash
 # npm
 npm install --save-dev icon-sprite
