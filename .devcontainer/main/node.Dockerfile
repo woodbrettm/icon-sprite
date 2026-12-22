@@ -1,10 +1,10 @@
 # https://github.com/nodejs/docker-node
-
 FROM docker.io/library/node:26
 
 # For cli oauth callbacks to work, e.g. `gh auth login`
-RUN apt update && \
-    apt install -y curl gcc g++ make xdg-utils wl-clipboard
+RUN apt update \
+    && apt install -y curl gcc g++ make xdg-utils wl-clipboard \
+    && rm -rf /var/lib/apt/lists/*
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN npm install --global corepack@latest && corepack enable
