@@ -1,5 +1,5 @@
 # ==============================================================================
-# Main Release Pipeline
+# CI: Main Release Pipeline
 # ==============================================================================
 #
 #   Main release pipeline for when commits are pushed to main.
